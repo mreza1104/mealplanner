@@ -9,7 +9,7 @@ const Register = () => {
     const [showPass, setShowPass] = useState(false);
     const [error, setError]   = useState('');
     const [loading, setLoading] = useState(false);
-    const { login }        = useAuth();
+    const { login, register } = useAuth();
     const { theme, toggleTheme } = useTheme();
     const navigate         = useNavigate();
 
@@ -20,20 +20,14 @@ const Register = () => {
         setError('');
         setLoading(true);
         try {
-            const res = await fetch('/api/auth/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(form),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.message || 'Registrasi gagal.');
+            await register(form.name, form.email, form.password);
             await login(form.email, form.password);
             try {
                 localStorage.setItem('just_registered', 'true');
             } catch (e) {}
             navigate('/dashboard');
         } catch (err) {
-            setError(err.message);
+            setError(err.response?.data?.message || err.message || 'Registrasi gagal.');
         } finally {
             setLoading(false);
         }
