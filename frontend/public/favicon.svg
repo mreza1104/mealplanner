@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Minimalist Clean Dark Forest Squircle Base -->
+  <rect width="64" height="64" rx="16" fill="#0d2818"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#22c55e" stroke-opacity="0.25" stroke-width="1"/>
+
+  <!-- Flat Minimalist Bowl (Opsi 1) -->
+  <path d="M 14 34 C 14 47, 23 53, 32 53 C 41 53, 50 47, 50 34 Z" fill="#16a34a"/>
+  <!-- Bowl Rim -->
+  <rect x="11" y="31" width="42" height="4" rx="2" fill="#16a34a"/>
+  
+  <!-- Fresh Leaf Rising (Opsi 1) -->
+  <path d="M 32 31 C 32 18, 42 11, 42 11 C 42 11, 46 23, 37 31 Z" fill="#22c55e"/>
+  <!-- Secondary Leaf Accent -->
+  <path d="M 32 31 C 32 22, 24 18, 24 18 C 24 18, 23 26, 29 31 Z" fill="#4ade80"/>
+</svg>
