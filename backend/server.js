@@ -7,28 +7,21 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const ALLOWED_ORIGINS = [
-    'http://localhost:5173',
-    'http://localhost:5183',
-    'http://localhost:3000',
-    'http://127.0.0.1:5173',
-    'http://127.0.0.1:5183',
-    'http://127.0.0.1:3000',
-];
-
-app.use(cors({
-    origin: (origin, callback) => {
-        // Allow requests with no origin (Postman, curl, same-origin) or whitelisted origins
-        if (!origin || ALLOWED_ORIGINS.includes(origin) || /^http:\/\/localhost:\d+$/.test(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error(`CORS policy: origin ${origin} not allowed`));
-        }
-    },
+const corsOptions = {
+    origin: true,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
-}));
+};
+
+app.use(cors(corsOptions));
+app.use((req, res, next) => {
+    if (req.method === 'OPTIONS') {
+        return res.sendStatus(204);
+    }
+    next();
+});
+
 app.use(express.json({ limit: '10mb' }));
 
 // Routes
@@ -62,6 +55,6 @@ app.use((err, req, res, next) => {
     res.status(500).json({ success: false, message: 'Internal server error', error: err.message });
 });
 
-app.listen(PORT, () => {
-    console.log(`✅ Server running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`✅ Server running on http://0.0.0.0:${PORT}`);
 });
